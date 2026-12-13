@@ -10,6 +10,11 @@ services:
     image: "ghcr.io/marcello-russo/orchid-osr-app:${ORCHID_VERSION:?ORCHID_VERSION mancante (es. v0.9.0)}"
     container_name: orchid-app
     restart: unless-stopped
+    # Tetto (non riserva): 512M contro ~310-370M totali reali.
+    deploy:
+      resources:
+        limits:
+          memory: 512M
     env_file:
       - secrets/app.env
     environment:
@@ -47,6 +52,11 @@ services:
     image: cloudflare/cloudflared:2026.7.1
     container_name: orchid-tunnel
     restart: unless-stopped
+    # Tetto (non riserva): 64M contro ~25-39M reali.
+    deploy:
+      resources:
+        limits:
+          memory: 64M
     # uid/gid di `ubuntu`: secrets/cloudflared è 700/600, il container deve poterlo leggere
     user: "1000:1000"
     command: tunnel --config /etc/cloudflared/config.yml run
