@@ -1,7 +1,7 @@
-# Publish delegata al dispatcher centrale (marcello-russo/actions).
+# Publish delegata al dispatcher centrale (marcello-russo/infra).
 #
 # Su tag `v*` questo job manda solo un segnale: build, push su GHCR, Release e
-# prune avvengono nel repo `actions`, sul suo runner e con i suoi secret. Qui
+# prune avvengono nel repo `infra`, sul suo runner e con i suoi secret. Qui
 # resta `DISPATCH_TOKEN`: nessun token di registry, nessuna chiave SSH.
 #
 # Flusso completo: `git tag vX.Y.Z && git push origin vX.Y.Z` → immagine
@@ -48,7 +48,7 @@ jobs:
           # Un servizio solo: l'immagine `app` (stage runtime). I path sono
           # quelli che un `COPY` porta nell'immagine: fuori da qui ogni file è
           # benign e il dispatcher ri-tagga invece di ricompilare.
-          gh api repos/marcello-russo/actions/dispatches \
+          gh api repos/marcello-russo/infra/dispatches \
             -f event_type=docker-publish \
             -f client_payload[repo]="${{ github.repository }}" \
             -f client_payload[sha]="$SHA" \
