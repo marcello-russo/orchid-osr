@@ -2,7 +2,7 @@
 """La catena tag → build → Release → deploy deve restare una sola catena.
 
 Publish e deploy sono due caller di ~20 righe che delegano al dispatcher
-centrale (`marcello-russo/actions`): qui non si costruisce nulla, si manda un
+centrale (`marcello-russo/infra`): qui non si costruisce nulla, si manda un
 segnale. Il legame fragile è nei payload: se `draft_release` tornasse al
 default, la Release resterebbe in bozza e **il deploy non partirebbe mai**
 (l'evento `release: published` non arriverebbe); se il deploy perdesse
