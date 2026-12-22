@@ -62,3 +62,11 @@ def test_release_notes_come_from_the_commits():
     assert "git log --no-merges" in notes, "le note devono elencare i commit, non i merge"
     assert "git describe --tags --abbrev=0" in notes, "la base del diff è il tag antenato, non il semver più alto"
     assert "gh release edit" in notes
+
+
+def test_dispatch_payloads_within_the_property_limit():
+    """`repository_dispatch` rifiuta (422) un client_payload con piu' di 10 proprieta'."""
+    for name in ("docker-publish.yml", "deploy-vps.yml"):
+        text = (WORKFLOWS / name).read_text(encoding="utf-8")
+        fields = set(re.findall(r"client_payload\[([a-z_]+)\]", text))
+        assert len(fields) <= 10, f"{name}: {len(fields)} campi {sorted(fields)}"
