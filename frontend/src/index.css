@@ -1,8 +1,49 @@
-@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Fira+Sans:wght@300;400;500;600;700&display=swap");
-
 @import "tailwindcss";
 
 @import "tw-animate-css";
+
+/*
+ * Fira Sans servita da noi (woff2, licenza OFL in public/fonts/OFL-FiraSans.txt).
+ * Prima arrivava da fonts.googleapis.com: la CSP di produzione la blocca
+ * (`font-src 'self'`), quindi ogni pagina registrava un errore e il browser
+ * ripiegava sul font di sistema. `font-display: swap` mostra subito il testo.
+ * Fira Code non e' usata da nessuna regola: non si carica.
+ */
+@font-face {
+  font-family: "Fira Sans";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/FiraSans-300.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fira Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/FiraSans-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fira Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/FiraSans-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fira Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/FiraSans-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fira Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/FiraSans-700.woff2") format("woff2");
+}
 
 @import "shadcn/tailwind.css";
 
