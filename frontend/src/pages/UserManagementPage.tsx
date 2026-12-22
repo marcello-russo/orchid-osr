@@ -62,28 +62,54 @@ export function UserManagementPage() {
     useShallow((s) => ({ username: s.user?.username, role: s.user?.role }))
   );
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    try {
-      const data = await fetchInvites();
-      setInvites(data.invites);
-      setUsers(data.users);
-    } catch (e) {
-      // prima l'errore finiva solo in console e la tabella restava vuota
+  const applyData = useCallback((data: { invites: Invite[]; users: AppUser[] }) => {
+    setInvites(data.invites);
+    setUsers(data.users);
+  }, []);
+
+  // prima l'errore finiva solo in console e la tabella restava vuota
+  const reportLoadError = useCallback(
+    (e: unknown) => {
       setLoadError(true);
       toast.error(t("common.error"));
       console.error("Failed to load invites", e);
+    },
+    [t]
+  );
+
+  // Al mount il caricamento sta nei callback della promise, non sincrono
+  // nell'effetto (react-hooks/set-state-in-effect): `loading` parte gia' true.
+  useEffect(() => {
+    let cancelled = false;
+    fetchInvites()
+      .then((data) => {
+        if (!cancelled) applyData(data);
+      })
+      .catch((e) => {
+        if (!cancelled) reportLoadError(e);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [applyData, reportLoadError]);
+
+  // Refresh dopo una generazione: qui lo spinner si riaccende esplicitamente.
+  const load = useCallback(async () => {
+    try {
+      applyData(await fetchInvites());
+    } catch (e) {
+      reportLoadError(e);
     } finally {
       setLoading(false);
     }
-  }, [t]);
-
-  useEffect(() => {
-    load();
-  }, [load]);
+  }, [applyData, reportLoadError]);
 
   const handleGenerate = async () => {
     setGenerating(true);
+    setLoading(true);
     try {
       await generateInvites(count, role);
       await load();
