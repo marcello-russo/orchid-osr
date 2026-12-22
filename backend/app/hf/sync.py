@@ -21,10 +21,19 @@ from app.core.hf_sync import download_file, list_repo_files
 logger = logging.getLogger(__name__)
 
 
+# Radici del repo modelli che il sync appiattisce con nomi storici
+# (exp6_clean_split_*, exp7_supcon_*, exp8_sphor_*, exp9_ncd_*), piu' `legacy/`
+# e `old/`. L'API espone solo i prefissi correnti (exp1..exp5, vedi _EXP_META):
+# queste cartelle non le legge nessuna pagina e scaricarle riempiva
+# /data/experiments di ~3 GB. I pesi correnti stanno in exp4_sphor_ncd/ e
+# exp5_sphor_ncd/, che restano sincronizzati.
+_NON_CURRENT_ROOTS = frozenset({"old", "legacy", "exp6_ce", "exp7_supcon", "exp8_sphor", "exp9_ncd"})
+
+
 def _is_essential(path: str) -> bool:
     """Filter files needed for the explorer dashboard and latent space viewer."""
     parts = path.split("/")
-    if parts[0] in ("old",):
+    if parts[0] in _NON_CURRENT_ROOTS:
         return False
     for skip in ("ncd_figures", ".cache"):
         if skip in parts:

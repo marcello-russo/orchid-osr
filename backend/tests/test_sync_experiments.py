@@ -3,6 +3,8 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app.hf.sync import _is_essential
@@ -72,3 +74,24 @@ def test_skip_cache_dir():
 def test_ncd_comparison_json():
     """Root-level ncd_comparison.json must be synced."""
     assert _is_essential("ncd_comparison.json") is True
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "exp6_ce/exp6_clean_split_resnet18/results.json",
+        "exp7_supcon/exp7_supcon_dinov2_small/best_fold_4.pt",
+        "exp8_sphor/exp8_sphor_convnext_tiny/config.json",
+        "exp9_ncd/exp9_ncd_resnet18/ncd_results.json",
+        "legacy/exp5_sphor_ncd/exp5_sphor_ncd_dinov2_small/results.json",
+    ],
+)
+def test_skip_legacy_roots(path):
+    """Le radici legacy si appiattiscono in cartelle che l'API non espone mai."""
+    assert _is_essential(path) is False
+
+
+def test_current_roots_are_still_synced():
+    """exp4/exp5 del repo modelli hanno nomi correnti e restano essenziali."""
+    assert _is_essential("exp5_sphor_ncd/exp5_sphor_ncd_dinov2_small/results.json") is True
+    assert _is_essential("exp4_sphor_ncd/exp4_sphor_ncd_dinov2_small/config.json") is True
