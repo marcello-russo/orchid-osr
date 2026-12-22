@@ -44,6 +44,7 @@ def test_deploy_starts_from_the_published_release():
         "version_var]=ORCHID_VERSION",
         "assets]='compose.yml:compose.yml edge.yml:edge.yml'",
         "health_url]=https://osr.marrusso.dev/health",
+        "keep_images]=1",
     ):
         assert field in deploy, f"payload di deploy incompleto: {field}"
 
