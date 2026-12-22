@@ -20,6 +20,7 @@
   <strong>Master's thesis — University of Naples Federico II (DIETI)</strong>
   <br/>
   <a href="https://github.com/marcello-russo/orchid-osr">GitHub</a> ·
+  <a href="https://osr.marrusso.dev/thesis.pdf">Thesis (PDF)</a> ·
   <a href="https://arxiv.org/abs/2503.08049">SpHOR Paper</a>
 </p>
 
@@ -212,6 +213,7 @@ versions, not the development history.
 ## Links
 
 - **GitHub:** [marcello-russo/orchid-osr](https://github.com/marcello-russo/orchid-osr)
+- **Thesis (PDF):** [thesis.pdf](https://osr.marrusso.dev/thesis.pdf)
 - **Models:** `marcellorusso/orchid-osr-models`
 - **Dataset:** `marcellorusso/orchid-osr-dataset`
 

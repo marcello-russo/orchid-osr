@@ -63,6 +63,7 @@
     "copy": "Copia",
     "parameter": "Parametro",
     "rate_limited": "Troppe richieste: riprova tra un minuto.",
+    "download_thesis": "Scarica la tesi (PDF)",
     "not_found_title": "Pagina non trovata",
     "not_found_text": "L'indirizzo non esiste o è stato spostato.",
     "go_home": "Torna alla home",

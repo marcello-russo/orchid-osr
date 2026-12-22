@@ -1,6 +1,9 @@
 // frontend/src/features/research/sections/HeroSection.tsx
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { Download } from "lucide-react";
 
 export function HeroSection() {
   const { t } = useTranslation();
@@ -21,6 +24,12 @@ export function HeroSection() {
           <p className="mt-3 italic max-w-2xl text-xs">
             {t("research.hero_university")}
           </p>
+        </div>
+        <div className="mt-6">
+          <a href="/thesis.pdf" download className={cn(buttonVariants({ variant: "default" }))}>
+            <Download className="size-4" />
+            {t("common.download_thesis")}
+          </a>
         </div>
       </div>
     </div>

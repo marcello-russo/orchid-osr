@@ -15,6 +15,7 @@ import {
   BookOpen,
   LayoutDashboard,
   ArrowRight,
+  Download,
 } from "lucide-react";
 import { useExperiments } from "@/features/explorer/hooks/useExperiments";
 import { useSpecies } from "@/features/explorer/hooks/useSpecies";
@@ -22,6 +23,8 @@ import { KpiCard } from "@/features/explorer/components/KpiCard";
 import { ExperimentCard } from "@/features/explorer/components/ExperimentCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatNumber, formatPercent, speciesLabel } from "@/lib/format";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export function DashboardPage() {
   const { t } = useTranslation();
@@ -66,6 +69,15 @@ export function DashboardPage() {
           <h1 className="text-2xl md:text-4xl font-black tracking-tight">{t("dashboard.title")}</h1>
           <p className="text-muted-foreground text-sm mt-1">{t("dashboard.subtitle")}</p>
         </div>
+        <a
+          href="/thesis.pdf"
+          download
+          className={cn("ml-auto shrink-0", buttonVariants({ variant: "outline" }))}
+        >
+          <Download className="size-4" />
+          <span className="hidden sm:inline">{t("common.download_thesis")}</span>
+          <span className="sm:hidden">PDF</span>
+        </a>
       </div>
 
       {/* Banner */}
