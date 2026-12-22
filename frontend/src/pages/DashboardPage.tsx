@@ -21,7 +21,7 @@ import { useSpecies } from "@/features/explorer/hooks/useSpecies";
 import { KpiCard } from "@/features/explorer/components/KpiCard";
 import { ExperimentCard } from "@/features/explorer/components/ExperimentCard";
 import { Skeleton } from "@/components/ui/skeleton";
-import { formatNumber, formatPercent } from "@/lib/format";
+import { formatNumber, formatPercent, speciesLabel } from "@/lib/format";
 
 export function DashboardPage() {
   const { t } = useTranslation();
@@ -210,7 +210,7 @@ export function DashboardPage() {
                 <tbody>
                   {speciesData.species.map((s) => (
                     <tr key={s.name} className="border-b border-border last:border-0">
-                      <td className="px-4 py-2.5 font-medium">{s.name}</td>
+                      <td className="px-4 py-2.5 font-medium">{speciesLabel(s.name)}</td>
                       <td className="px-4 py-2.5 text-right font-mono">{s.image_count}</td>
                       <td className="px-4 py-2.5 text-right font-mono">
                         {formatPercent((s.image_count / speciesData.total_images), 2)}

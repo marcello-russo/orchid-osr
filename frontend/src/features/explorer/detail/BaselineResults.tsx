@@ -1,6 +1,7 @@
 // frontend/src/features/explorer/detail/BaselineResults.tsx
 
 import { useTranslation } from "react-i18next";
+import { speciesLabel } from "@/lib/format";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Table,
@@ -44,7 +45,7 @@ export function BaselineResults({ metrics }: { metrics: TestMetrics }) {
   const chartColors = useChartColors();
 
   const classData = Object.entries(metrics.per_class_metrics ?? {}).map(([className, c]) => ({
-    name: className.replace("O. ", ""),
+    name: speciesLabel(className).replace("O. ", ""),
     F1: c.f1,
     Precision: c.precision,
     Recall: c.recall,
@@ -102,7 +103,7 @@ export function BaselineResults({ metrics }: { metrics: TestMetrics }) {
               <TableBody>
                 {Object.entries(metrics.per_class_metrics!).map(([className, c]) => (
                   <TableRow key={className}>
-                    <TableCell className="font-medium">{className}</TableCell>
+                    <TableCell className="font-medium">{speciesLabel(className)}</TableCell>
                     <TableCell className="text-right font-mono">{formatPercent(c.precision, 2)}</TableCell>
                     <TableCell className="text-right font-mono">{formatPercent(c.recall, 2)}</TableCell>
                     <TableCell className="text-right font-mono">{formatPercent(c.f1, 2)}</TableCell>
