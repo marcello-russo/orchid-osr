@@ -17,3 +17,13 @@ PYSEC-2026-2289
 PYSEC-2026-2290
 PYSEC-2026-3929
 PYSEC-2026-4174
+# transformers 4.57.6 — CVE-2026-145808 (GHSA, fix solo in 5.25.0): riguarda
+# `transformers serve` (/load_model e /v1/audio/transcriptions) che questo
+# progetto non esegue: i modelli si caricano da un repo HF nostro e pinnato.
+CVE-2026-145808
+
+# pillow 13.0.0 — CVE-2026-137940 (GHSA-rr9w-vmjp-9cg9): ImageMath divide/mod
+# con INT32_MIN / -1 causa un crash. 13.0.0 e' l'ultima pubblicata, nessuna
+# versione corretta esiste ancora. L'app non usa ImageMath (solo resize e
+# convert di PIL); si toglie appena esce la fix.
+CVE-2026-137940
