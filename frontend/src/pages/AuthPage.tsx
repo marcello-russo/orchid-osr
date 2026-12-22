@@ -67,27 +67,52 @@ function getPasswordStrength(password: string): { level: number; label: string; 
 
 export default function AuthPage() {
   const { t } = useTranslation();
-  const [mode, setMode] = useState<"login" | "register">("login");
-  const [inviteCode, setInviteCode] = useState("");
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [searchParams] = useSearchParams();
+  const { setAuth } = useAppStore();
+
+  const from = (location.state as { from?: string })?.from ?? "/";
+  // Link magico ospite (?pass=TOKEN): si parte gia' in caricamento, l'effetto
+  // fa solo la chiamata. Link di invito (?invite=CODICE): precompila e apre la
+  // registrazione. In entrambi i casi l'URL viene ripulito: i segreti non
+  // restano in cronologia/referer/log.
+  const passFromUrl = searchParams.get("pass");
+  const inviteFromUrl = searchParams.get("invite");
+
+  const [mode, setMode] = useState<"login" | "register">(inviteFromUrl ? "register" : "login");
+  const [inviteCode, setInviteCode] = useState(() => inviteFromUrl?.toUpperCase() ?? "");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [zodError, setZodError] = useState<z.ZodError | null>(null);
   const [apiError, setApiError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(() => Boolean(passFromUrl));
   const [success, setSuccess] = useState(false);
   const isSubmitting = useRef(false);
-  const [searchParams] = useSearchParams();
+  const errorTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const firstErrorRef = useRef<HTMLInputElement>(null);
 
-  // Link magico ospite (?pass=TOKEN): entra subito senza registrarsi.
-  // Link di invito (?invite=CODICE): precompila e apre la registrazione.
-  // In entrambi i casi pulisce l'URL: i segreti non restano in cronologia/referer/log.
+  // Auto-dismiss error dopo 10s
+  const setError = useCallback((msg: string) => {
+    setApiError(msg);
+    if (errorTimer.current) clearTimeout(errorTimer.current);
+    errorTimer.current = setTimeout(() => setApiError(""), 10000);
+  }, []);
+
+  const schemas = useMemo(() => createSchemas(t), [t]);
+  const fieldErrors = useMemo(() => getFieldErrors(zodError), [zodError]);
+  const strength = getPasswordStrength(password);
+  const firstErrorField = useMemo(() => {
+    const keys = Object.keys(fieldErrors);
+    return keys.length > 0 ? keys[0] : null;
+  }, [fieldErrors]);
+
   useEffect(() => {
     const pass = searchParams.get("pass");
     if (pass) {
       window.history.replaceState(null, "", window.location.pathname);
-      setLoading(true);
       guestEnter(pass)
         .then(({ token, user }) => {
           setAuth(token, user);
@@ -99,35 +124,11 @@ export default function AuthPage() {
         });
       return;
     }
-    const inv = searchParams.get("invite");
-    if (inv) {
-      setInviteCode(inv.toUpperCase());
-      setMode("register");
+    if (searchParams.get("invite")) {
       window.history.replaceState(null, "", window.location.pathname);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- mount una tantum: i setter/router sono stabili
   }, [searchParams]);
-  const errorTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const firstErrorRef = useRef<HTMLInputElement>(null);
-  const { setAuth } = useAppStore();
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  const from = (location.state as { from?: string })?.from ?? "/";
-  const schemas = useMemo(() => createSchemas(t), [t]);
-  const fieldErrors = getFieldErrors(zodError);
-  const strength = getPasswordStrength(password);
-  const firstErrorField = useMemo(() => {
-    const keys = Object.keys(fieldErrors);
-    return keys.length > 0 ? keys[0] : null;
-  }, [fieldErrors]);
-
-  // Auto-dismiss error dopo 10s
-  const setError = useCallback((msg: string) => {
-    setApiError(msg);
-    if (errorTimer.current) clearTimeout(errorTimer.current);
-    errorTimer.current = setTimeout(() => setApiError(""), 10000);
-  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
