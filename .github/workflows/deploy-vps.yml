@@ -46,5 +46,6 @@ jobs:
             -f client_payload[version_var]=ORCHID_VERSION \
             -f client_payload[assets]='compose.yml:compose.yml edge.yml:edge.yml' \
             -f client_payload[health_url]=https://osr.marrusso.dev/health \
+            -f client_payload[keep_images]=1 \
             -f client_payload[enforce_layout]=true
           echo "dispatch deploy $TAG inviato"
