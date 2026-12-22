@@ -1,4 +1,5 @@
 // frontend/src/features/dataset/components/ClassGallery.tsx
+import { speciesLabel } from "@/lib/format";
 import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -50,7 +51,7 @@ export function ClassGallery({ classInfo, split, totalImages }: ClassGalleryProp
     <Card ref={cardRef}>
       <CardHeader className="pb-2 border-b border-border/50">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <CardTitle className="text-base">{classInfo.name}</CardTitle>
+          <CardTitle className="text-base">{speciesLabel(classInfo.name)}</CardTitle>
           <div className="flex items-center gap-4">
             <span className="text-xs text-muted-foreground whitespace-nowrap">
               {classInfo.total} {t("dataset.images")} ({classInfo.train_count} {t("dataset.train_label")} / {classInfo.test_count} {t("dataset.test_label")})
