@@ -63,6 +63,7 @@
     "copy": "Copy",
     "parameter": "Parameter",
     "rate_limited": "Too many requests: try again in a minute.",
+    "download_thesis": "Download thesis (PDF)",
     "not_found_title": "Page not found",
     "not_found_text": "This address doesn't exist or has moved.",
     "go_home": "Back to home",

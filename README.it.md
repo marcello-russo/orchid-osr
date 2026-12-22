@@ -20,6 +20,7 @@
   <strong>Tesi magistrale — Università degli Studi di Napoli Federico II (DIETI)</strong>
   <br/>
   <a href="https://github.com/marcello-russo/orchid-osr">GitHub</a> ·
+  <a href="https://osr.marrusso.dev/thesis.pdf">Tesi (PDF)</a> ·
   <a href="https://arxiv.org/abs/2503.08049">Articolo SpHOR</a>
 </p>
 
@@ -182,6 +183,12 @@ registrano le versioni pubblicate, non la cronologia dello sviluppo.
   address = {Napoli, Italia}
 }
 ```
+
+## Link
+
+- **GitHub:** [marcello-russo/orchid-osr](https://github.com/marcello-russo/orchid-osr) · **Tesi (PDF):** [thesis.pdf](https://osr.marrusso.dev/thesis.pdf)
+- **Modelli:** `marcellorusso/orchid-osr-models`
+- **Dataset:** `marcellorusso/orchid-osr-dataset`
 
 ## Licenza
 
